@@ -39,7 +39,7 @@ export default function Home() {
               <span className="text-secondary font-script italic">Straight from Nature</span>
             </h1>
             <p className="text-lg md:text-xl text-primary-foreground/90 max-w-lg leading-relaxed">
-              Experience the authentic taste of traditional, chemical-free jaggery products handcrafted by Sri Yuva Kesari Society.
+              Experience the authentic taste of traditional, chemical-free jaggery products handcrafted by Yuva Kesari Society.
             </p>
             <div className="flex gap-4 pt-4">
               <Link href="/products">
@@ -163,14 +163,14 @@ export default function Home() {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-display font-bold mb-4">What Our Customers Say</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Join thousands of happy families who have switched to a healthier lifestyle with Sri Yuva Kesari products.
+              Join thousands of happy families who have switched to a healthier lifestyle with Yuva Kesari products.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               { name: "Priya S.", role: "Homemaker", text: "The quality of the jaggery powder is unmatched. My kids love the taste, and I love that it's healthy!" },
-              { name: "Dr. Rajesh K.", role: "Ayurvedic Expert", text: "I highly recommend Sri Yuva Kesari for their authentic preparation method. It retains all medicinal properties." },
+              { name: "Dr. Rajesh K.", role: "Ayurvedic Expert", text: "I highly recommend Yuva Kesari for their authentic preparation method. It retains all medicinal properties." },
               { name: "Anitha M.", role: "Yoga Instructor", text: "Perfect natural sweetener for my daily teas and desserts. The liquid jaggery is so convenient to use." },
             ].map((testimonial, i) => (
               <div key={i} className="bg-card p-8 rounded-2xl shadow-sm border border-border/50 relative">

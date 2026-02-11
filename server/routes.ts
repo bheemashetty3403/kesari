@@ -293,7 +293,7 @@ export async function registerRoutes(
     doc.pipe(res);
 
     // PDF Content
-    doc.fontSize(20).text('Sri Yuva Kesari Society', { align: 'center' });
+    doc.fontSize(20).text('Yuva Kesari Society', { align: 'center' });
     doc.fontSize(12).text('Bidar, Karnataka, India', { align: 'center' });
     doc.moveDown();
     doc.text(`Invoice: ${order.invoiceNumber}`);

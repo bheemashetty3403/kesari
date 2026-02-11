@@ -26,7 +26,7 @@ export default function About() {
           >
             <h2>Who We Are</h2>
             <p>
-              Sri Yuva Kesari Society is a community-driven initiative dedicated to bringing you the finest quality organic jaggery products. 
+              Yuva Kesari Society is a community-driven initiative dedicated to bringing you the finest quality organic jaggery products. 
               Founded with the vision of promoting sustainable agriculture and healthy living, we work directly with local farmers who 
               practice chemical-free farming methods.
             </p>

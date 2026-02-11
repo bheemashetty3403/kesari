@@ -40,10 +40,10 @@ export function Navbar() {
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group cursor-pointer">
           <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-serif font-bold text-xl group-hover:scale-105 transition-transform">
-            SK
+            YK
           </div>
           <span className={`text-xl font-bold font-display tracking-tight ${scrolled ? 'text-foreground' : 'text-primary-foreground drop-shadow-md'} md:text-foreground`}>
-            Sri Yuva Kesari
+            Yuva Kesari Society
           </span>
         </Link>
 

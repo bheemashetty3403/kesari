@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           
           <div className="space-y-4">
-            <h3 className="text-2xl font-display font-bold">Sri Yuva Kesari</h3>
+            <h3 className="text-2xl font-display font-bold">Yuva Kesari</h3>
             <p className="text-primary-foreground/80 leading-relaxed">
               Bringing nature's finest sweetness to your home. Pure, organic, and traditionally crafted jaggery products for a healthier lifestyle.
             </p>
@@ -62,7 +62,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-primary-foreground/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/60">
-          <p>© {new Date().getFullYear()} Sri Yuva Kesari Society. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Yuva Kesari Society. All rights reserved.</p>
           <div className="flex gap-6">
             <span className="cursor-pointer hover:text-white">Privacy Policy</span>
             <span className="cursor-pointer hover:text-white">Terms of Service</span>

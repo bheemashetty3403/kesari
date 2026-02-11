@@ -1,0 +1,379 @@
+Build a full-stack eCommerce website for our society named:
+
+"Sri Yuva Kesari Society"
+Location: Bidar, Karnataka, India
+
+We sell Natural Jaggery (Bella) products online.
+
+I need both frontend and backend with admin panel, order system, feedback system, Razorpay payment, and invoice PDF download for both customer and admin.
+
+-----------------------------------------
+TECH STACK REQUIRED
+-----------------------------------------
+Frontend:
+- React.js
+- Tailwind CSS
+- React Router
+
+Backend:
+- Node.js
+- Express.js
+- MongoDB with Mongoose
+
+Authentication:
+- Admin login with JWT token
+
+Payment:
+- Razorpay payment gateway integration
+- COD option also available
+
+Invoice PDF:
+- Generate professional invoice PDF after order confirmation
+- Customer can download invoice from Order Success page
+- Admin can download invoice from Admin dashboard
+- Use pdfkit OR puppeteer OR pdf-lib to generate invoice PDF
+
+Email Notification:
+- Use Nodemailer
+- Send order confirmation email to customer
+- Send new order notification email to admin
+
+Deployment Ready:
+- Use .env for MongoDB URL, JWT secret, Razorpay keys, email credentials
+
+-----------------------------------------
+FRONTEND REQUIREMENTS (PAGES)
+-----------------------------------------
+
+1. HOME PAGE
+- Hero banner with society name
+- Highlight text: "Pure Natural Jaggery (Bella)"
+- Button: Buy Now
+- Button: Contact Us
+- Section: Why Choose Our Bella?
+- Section: Featured Products
+- Section: Testimonials
+- Footer with address, phone, email, social links
+- Floating WhatsApp Order button
+
+2. ABOUT US PAGE
+Use this About Us content exactly:
+
+"Yuva Kesari Society is a farmer-supported society based in Bidar, Karnataka, dedicated to producing and supplying pure natural jaggery (Bella) made through traditional methods. Our mission is to deliver healthy, chemical-free jaggery directly from farmers to customers.
+
+We believe in preserving the traditional jaggery-making process, where sugarcane juice is boiled naturally and converted into jaggery without using harmful chemicals, artificial colors, or preservatives. Every batch is prepared with care to maintain natural taste, aroma, and nutrition.
+
+Our society supports local farmers by ensuring fair pricing and encouraging sustainable farming practices. By purchasing from us, you are not only choosing a healthier sweetener but also supporting rural livelihoods and traditional agriculture.
+
+We take pride in offering premium quality jaggery that is suitable for daily household use, sweets preparation, and health-conscious diets.
+
+Why Choose Our Bella (Jaggery)?
+- 100% Natural and Pure
+- No Chemicals, No Preservatives
+- Traditional Preparation Method
+- Rich in Minerals and Iron
+- Hygienic Packing and Quality Checking
+- Direct from Farmers to Customers
+
+Yuva Kesari Society – Healthy Sweetness from Nature."
+
+3. PRODUCTS PAGE
+- Show products in cards with image, name, price, weight options, add to cart button
+- Add search filter and category filter
+
+4. PRODUCT DETAILS PAGE
+- Full product description
+- Benefits list
+- Weight selection dropdown
+- Add to cart
+
+5. CART PAGE
+- Show cart items
+- Increase/decrease quantity
+- Remove item
+- Total price calculation
+- Proceed to checkout
+
+6. CHECKOUT PAGE
+Customer form fields:
+- Full Name
+- Phone Number
+- Email
+- Address
+- Pincode
+- Delivery Notes
+
+Payment options:
+- Cash on Delivery (COD)
+- Online Payment (Razorpay)
+
+7. ORDER SUCCESS PAGE
+- Show order confirmation
+- Show Order ID
+- Payment status
+- Button: Download Invoice PDF
+
+8. FEEDBACK / CONTACT PAGE
+- Feedback form with name, phone, email, message
+- Store feedback in MongoDB
+- Show success message
+
+9. ADMIN PANEL (Protected route /admin)
+Admin dashboard must include:
+- Admin login page
+- Add product
+- Edit product
+- Delete product
+- View all orders
+- Update order status: Pending, Packed, Shipped, Delivered
+- View feedback messages
+- Download invoice PDF for any order
+- Export orders as CSV file
+- Simple clean UI with sidebar
+
+-----------------------------------------
+BACKEND REQUIREMENTS
+-----------------------------------------
+
+Create MongoDB Models:
+
+1. Admin Model
+- username
+- password (hashed with bcrypt)
+
+2. Product Model
+- name
+- description
+- price
+- category
+- weightOptions (array)
+- stock
+- imageUrl
+- benefits (array)
+
+3. Order Model
+- customerName
+- phone
+- email
+- address
+- pincode
+- deliveryNotes
+- items (array: productId, name, weight, quantity, price)
+- totalAmount
+- paymentMethod (COD / Online)
+- paymentStatus (Paid / Unpaid)
+- orderStatus (Pending / Packed / Shipped / Delivered)
+- razorpayPaymentId
+- razorpayOrderId
+- invoiceNumber
+- createdAt
+
+4. Feedback Model
+- name
+- phone
+- email
+- message
+- createdAt
+
+-----------------------------------------
+API ROUTES REQUIRED
+-----------------------------------------
+
+Products:
+- GET /api/products
+- GET /api/products/:id
+- POST /api/products (admin only)
+- PUT /api/products/:id (admin only)
+- DELETE /api/products/:id (admin only)
+
+Orders:
+- POST /api/orders
+- GET /api/orders (admin only)
+- GET /api/orders/:id (admin only)
+- PUT /api/orders/:id/status (admin only)
+
+Feedback:
+- POST /api/feedback
+- GET /api/feedback (admin only)
+
+Admin Auth:
+- POST /api/admin/login
+
+Invoice:
+- GET /api/orders/:id/invoice  (generate/download PDF)
+
+Razorpay:
+- POST /api/payment/create-order
+- POST /api/payment/verify-payment
+
+-----------------------------------------
+PAYMENT REQUIREMENT (RAZORPAY)
+-----------------------------------------
+- On checkout online payment, create Razorpay order
+- Verify payment using Razorpay signature
+- Mark paymentStatus as Paid after verification
+- Save razorpayPaymentId and razorpayOrderId in database
+
+-----------------------------------------
+INVOICE PDF REQUIREMENT
+-----------------------------------------
+Generate invoice PDF containing:
+- Society Name: Yuva Kesari Society
+- Address: Bidar, Karnataka, India
+- Contact phone and email placeholder
+- Invoice Number (auto-generated like YK-0001)
+- Date
+- Customer details
+- Table of purchased products with qty and price
+- Total amount
+- Payment method
+- Payment status
+- Order status
+- Footer line: "Thank you for supporting farmers."
+
+Invoice must be downloadable:
+- customer: from order success page
+- admin: from admin dashboard order list
+
+-----------------------------------------
+EMAIL NOTIFICATION REQUIREMENT
+-----------------------------------------
+After order placement:
+- Send email to customer: order confirmation + order details
+- Send email to admin: new order received
+Use Nodemailer with Gmail SMTP (credentials from .env)
+
+-----------------------------------------
+FRONTEND DESIGN REQUIREMENTS
+-----------------------------------------
+- Theme colors: green, brown, light cream
+- Professional clean UI
+- Fully mobile responsive
+- Use Tailwind components and good typography
+- Add loading spinners
+- Add toast notifications for success/failure
+- Add SEO meta tags
+
+-----------------------------------------
+FLOATING WHATSAPP BUTTON
+-----------------------------------------
+Add WhatsApp floating button linking to:
+https://wa.me/<number>
+Use placeholder number in code.
+
+-----------------------------------------
+SAMPLE PRODUCT DESCRIPTIONS (USE THESE)
+-----------------------------------------
+
+Product 1:
+Name: Natural Jaggery (Bella) 1 Kg
+Description: Pure natural jaggery made from fresh sugarcane juice using traditional methods. No chemicals, no preservatives.
+Benefits: Rich in Iron, Improves digestion, Boosts immunity, Natural energy source
+
+Product 2:
+Name: Jaggery Powder (Bella Powder) 1 Kg
+Description: Fine jaggery powder for easy mixing in tea, coffee, milk, and cooking.
+Benefits: Quick dissolve, Natural sweetness, Healthy alternative to sugar
+
+Product 3:
+Name: Organic Jaggery Cubes 1 Kg
+Description: Natural jaggery cubes prepared hygienically. Easy to use and store.
+Benefits: Easy to use, Travel friendly, Traditional taste
+
+Product 4:
+Name: Premium Dark Jaggery (Special Bella) 1 Kg
+Description: Premium quality dark jaggery with rich aroma and taste made from selected sugarcane.
+Benefits: Strong aroma, High nutrition, Perfect for sweets
+
+-----------------------------------------
+DUMMY PRODUCTS JSON DATA (INSERT IN DB)
+-----------------------------------------
+Create a seed script to insert this data:
+
+[
+  {
+    "name": "Natural Jaggery (Bella) 1 Kg",
+    "description": "Pure natural jaggery made from fresh sugarcane juice using traditional methods. No chemicals, no preservatives.",
+    "price": 120,
+    "category": "Jaggery Blocks",
+    "weightOptions": ["500g", "1kg", "2kg", "5kg"],
+    "stock": 200,
+    "imageUrl": "https://via.placeholder.com/400x300.png?text=Natural+Bella+1Kg",
+    "benefits": ["Rich in Iron", "Improves Digestion", "Boosts Immunity", "Natural Energy Source"]
+  },
+  {
+    "name": "Jaggery Powder (Bella Powder) 1 Kg",
+    "description": "Fine jaggery powder for easy mixing in tea, coffee, milk, and cooking.",
+    "price": 140,
+    "category": "Jaggery Powder",
+    "weightOptions": ["500g", "1kg", "2kg"],
+    "stock": 150,
+    "imageUrl": "https://via.placeholder.com/400x300.png?text=Bella+Powder",
+    "benefits": ["Quick Dissolve", "Natural Sweetness", "Healthy Alternative to Sugar"]
+  },
+  {
+    "name": "Organic Jaggery Cubes 1 Kg",
+    "description": "Natural jaggery cubes prepared hygienically. Easy to use and store.",
+    "price": 130,
+    "category": "Jaggery Cubes",
+    "weightOptions": ["500g", "1kg", "2kg"],
+    "stock": 120,
+    "imageUrl": "https://via.placeholder.com/400x300.png?text=Bella+Cubes",
+    "benefits": ["Easy to Use", "Travel Friendly", "Traditional Taste"]
+  },
+  {
+    "name": "Premium Dark Jaggery (Special Bella) 1 Kg",
+    "description": "Premium quality dark jaggery with rich aroma and taste made from selected sugarcane.",
+    "price": 160,
+    "category": "Premium Jaggery",
+    "weightOptions": ["500g", "1kg", "2kg", "5kg"],
+    "stock": 80,
+    "imageUrl": "https://via.placeholder.com/400x300.png?text=Premium+Dark+Bella",
+    "benefits": ["Strong Aroma", "High Nutrition", "Perfect for Sweets"]
+  }
+]
+
+-----------------------------------------
+LOGO DESIGN PROMPT (FOR AI)
+-----------------------------------------
+Create a clean modern logo for "Yuva Kesari Society". 
+Include sugarcane plant and jaggery block icon.
+Style: minimal, professional, eco-friendly flat design.
+Colors: green and brown.
+Circular emblem suitable for packaging and website.
+Text: "Yuva Kesari Society"
+Tagline: "Pure Natural Bella"
+
+-----------------------------------------
+BANNER DESIGN PROMPT (FOR AI)
+-----------------------------------------
+Create a high quality website banner image for Yuva Kesari Society.
+Scene: fresh sugarcane sticks, jaggery blocks, and jaggery powder on a wooden table.
+Background: rural farm field with warm sunlight.
+Style: realistic premium food photography.
+Keep empty space for text overlay: "Pure Natural Jaggery (Bella)".
+Colors: warm brown, golden, green tones.
+
+-----------------------------------------
+PROJECT STRUCTURE REQUIREMENT
+-----------------------------------------
+Provide full folder structure like:
+
+/client (React frontend)
+/server (Node backend)
+
+Include README.md with:
+- how to install dependencies
+- how to set environment variables
+- how to run frontend and backend
+- how to seed database
+- how to test Razorpay
+
+Include .env.example file.
+
+-----------------------------------------
+FINAL OUTPUT REQUIRED
+-----------------------------------------
+Generate complete working code with frontend + backend + database connection + admin panel + Razorpay payment + invoice PDF + email notifications.
+
+Make the project ready to run in Replit and ready to deploy.

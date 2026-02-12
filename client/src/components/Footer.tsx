@@ -26,6 +26,7 @@ export function Footer() {
               <li><Link href="/products"><span className="cursor-pointer hover:text-accent transition-colors">Shop</span></Link></li>
               <li><Link href="/about"><span className="cursor-pointer hover:text-accent transition-colors">About Us</span></Link></li>
               <li><Link href="/feedback"><span className="cursor-pointer hover:text-accent transition-colors">Contact</span></Link></li>
+              <li><Link href="/admin"><span className="cursor-pointer hover:text-accent transition-colors">Admin Login</span></Link></li>
             </ul>
           </div>
 

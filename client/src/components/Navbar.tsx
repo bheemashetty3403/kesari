@@ -105,7 +105,9 @@ export function Navbar() {
                 </Link>
               ))}
               <Link href="/admin">
-                <span className="text-sm text-muted-foreground mt-4 block">Admin Login</span>
+                <span className="text-lg font-medium block py-2 border-b border-border/50 text-primary">
+                  Admin Login
+                </span>
               </Link>
             </div>
           </motion.div>

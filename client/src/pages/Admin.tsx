@@ -265,7 +265,7 @@ function Login() {
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">
-              <Label>Username</Label>
+              <Label>User ID</Label>
               <Input value={username} onChange={(e) => setUsername(e.target.value)} required />
             </div>
             <div className="space-y-2">

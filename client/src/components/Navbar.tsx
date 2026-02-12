@@ -42,7 +42,7 @@ export function Navbar() {
           <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-serif font-bold text-xl group-hover:scale-105 transition-transform">
             YK
           </div>
-          <span className={`text-xl font-bold font-display tracking-tight ${scrolled ? 'text-foreground' : 'text-primary-foreground drop-shadow-md'} md:text-foreground`}>
+          <span className={`text-xl font-bold font-display tracking-tight ${scrolled ? 'text-foreground' : 'text-primary drop-shadow-md'} md:text-foreground`}>
             Yuva Kesari Society
           </span>
         </Link>
@@ -66,9 +66,9 @@ export function Navbar() {
         <div className="flex items-center gap-4">
           <Link href="/cart">
             <Button variant="ghost" size="icon" className="relative cursor-pointer hover:bg-primary/10">
-              <ShoppingBag className={`w-6 h-6 ${scrolled ? 'text-foreground' : 'text-primary-foreground md:text-foreground'}`} />
+              <ShoppingBag className={`w-6 h-6 ${scrolled ? 'text-foreground' : 'text-primary md:text-foreground'}`} />
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-accent text-white text-xs font-bold rounded-full flex items-center justify-center shadow-sm animate-in zoom-in">
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-primary text-white text-xs font-bold rounded-full flex items-center justify-center shadow-sm animate-in zoom-in">
                   {totalItems}
                 </span>
               )}
@@ -80,7 +80,7 @@ export function Navbar() {
             className="md:hidden p-2 text-foreground"
             onClick={() => setIsOpen(!isOpen)}
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className={`w-6 h-6 ${scrolled ? 'text-foreground' : 'text-primary-foreground'}`} />}
+            {isOpen ? <X className="w-6 h-6" /> : <Menu className={`w-6 h-6 ${scrolled ? 'text-foreground' : 'text-primary'}`} />}
           </button>
         </div>
       </div>

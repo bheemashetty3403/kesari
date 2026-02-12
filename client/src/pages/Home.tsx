@@ -43,12 +43,12 @@ export default function Home() {
             </p>
             <div className="flex gap-4 pt-4">
               <Link href="/products">
-                <Button size="lg" className="bg-accent hover:bg-accent/90 text-white rounded-full px-8 h-14 text-lg shadow-lg shadow-accent/20">
+                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-lg shadow-lg shadow-primary/20">
                   Shop Now <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
               <Link href="/about">
-                <Button size="lg" variant="outline" className="border-white text-primary hover:bg-white hover:text-primary rounded-full px-8 h-14 text-lg bg-white/10 backdrop-blur-sm">
+                <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white rounded-full px-8 h-14 text-lg bg-white/10 backdrop-blur-sm">
                   Our Story
                 </Button>
               </Link>
@@ -89,7 +89,7 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex justify-between items-end mb-12">
             <div>
-              <span className="text-accent font-bold tracking-wider uppercase text-sm mb-2 block">Our Bestsellers</span>
+              <span className="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Our Bestsellers</span>
               <h2 className="text-4xl font-display font-bold text-foreground">Featured Products</h2>
             </div>
             <Link href="/products">
@@ -129,7 +129,7 @@ export default function Home() {
                 <ul className="space-y-4">
                   {["Rich in Iron and Minerals", "Boosts Immunity Naturally", "Aids Digestion", "Detoxifies the Liver"].map((benefit, i) => (
                     <li key={i} className="flex items-center gap-3">
-                      <CheckCircle className="w-6 h-6 text-accent flex-shrink-0" />
+                      <CheckCircle className="w-6 h-6 text-primary flex-shrink-0" />
                       <span className="text-lg">{benefit}</span>
                     </li>
                   ))}

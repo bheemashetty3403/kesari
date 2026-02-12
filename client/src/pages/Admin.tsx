@@ -272,7 +272,7 @@ function Login() {
               <Label>Password</Label>
               <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
             </div>
-            <Button className="w-full" type="submit" disabled={isPending}>
+            <Button className="w-full bg-primary hover:bg-primary/90" type="submit" disabled={isPending}>
               {isPending ? <Loader2 className="animate-spin mr-2" /> : null}
               Sign In
             </Button>
